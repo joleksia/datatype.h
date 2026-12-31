@@ -39,5 +39,6 @@
 # endif
 #
 # include "./vector.h"
+# include "./queue.h"
 #
 #endif /* _datatype_h_ */
