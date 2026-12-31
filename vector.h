@@ -68,41 +68,41 @@ struct vector_s {
 
 /* ctor */
 
-extern int ds_vector_create(vector_t *, size_t, size_t);
+extern int dt_vector_create(vector_t *, size_t, size_t);
 
 /* dtor */
 
-extern int ds_vector_delete(vector_t *);
+extern int dt_vector_delete(vector_t *);
 
 /* insertion */
 
-extern int ds_vector_push_front(vector_t *, void *);
+extern int dt_vector_push_front(vector_t *, void *);
 
-extern int ds_vector_push_back(vector_t *, void *);
+extern int dt_vector_push_back(vector_t *, void *);
 
-extern int ds_vector_insert(vector_t *, size_t, void *);
+extern int dt_vector_insert(vector_t *, size_t, void *);
 
-extern int ds_vector_assign(vector_t *, size_t, void *);
+extern int dt_vector_assign(vector_t *, size_t, void *);
 
 /* extraction */
 
-extern int ds_vector_pop_front(vector_t *);
+extern int dt_vector_pop_front(vector_t *);
 
-extern int ds_vector_pop_back(vector_t *);
+extern int dt_vector_pop_back(vector_t *);
 
-extern int ds_vector_erase(vector_t *, size_t);
+extern int dt_vector_erase(vector_t *, size_t);
 
-extern int ds_vector_clear(vector_t *);
+extern int dt_vector_clear(vector_t *);
 
 /* access */
 
-extern void *ds_vector_get(vector_t *, size_t);
+extern void *dt_vector_get(vector_t *, size_t);
 
-extern void *ds_vector_front(vector_t *);
+extern void *dt_vector_front(vector_t *);
 
-extern void *ds_vector_back(vector_t *);
+extern void *dt_vector_back(vector_t *);
 
-extern const void *ds_vector_get_const(vector_t *, size_t);
+extern const void *dt_vector_get_const(vector_t *, size_t);
 
 # if defined (__cplusplus)
 
@@ -112,7 +112,8 @@ extern const void *ds_vector_get_const(vector_t *, size_t);
 #
 #endif /* _vector_h_ */
 
-#if defined (VECTOR_IMPLEMENTATION)
+#if defined (DATATYPE_IMPLEMENTATION) ||\
+    defined (VECTOR_IMPLEMENTATION)
 # if !defined (_vector_impl_h_)
 #  define _vector_impl_h_ 1
 #
@@ -133,13 +134,13 @@ extern "C" {
 
 /* static API */
 
-static void *__ds_vector_offset(vector_t *, size_t);
+static void *__dt_vector_offset(vector_t *, size_t);
 
 /* public API */
 
 /* ctor */
 
-extern int ds_vector_create(vector_t *self, size_t v_cap, size_t v_tsz) {
+extern int dt_vector_create(vector_t *self, size_t v_cap, size_t v_tsz) {
     /* null-check */
     if (!self) { return (0); }
 
@@ -167,7 +168,7 @@ extern int ds_vector_create(vector_t *self, size_t v_cap, size_t v_tsz) {
 
 /* dtor */
 
-extern int ds_vector_delete(vector_t *self) {
+extern int dt_vector_delete(vector_t *self) {
     /* null-check */
     if (!self) { return (0); }
 
@@ -186,7 +187,7 @@ extern int ds_vector_delete(vector_t *self) {
 
 /* insertion */
 
-extern int ds_vector_push_front(vector_t *self, void *item) {
+extern int dt_vector_push_front(vector_t *self, void *item) {
     /* null-check */
     if (!self) { return (0); }
 
@@ -213,14 +214,14 @@ extern int ds_vector_push_front(vector_t *self, void *item) {
     }
 
     /* insert 'item' at 'self's first-index */
-    ds_vector_insert(self, 0, item);
+    dt_vector_insert(self, 0, item);
 
     /* success */
     return (1);
 }
 
 
-extern int ds_vector_push_back(vector_t *self, void *item) {
+extern int dt_vector_push_back(vector_t *self, void *item) {
     /* null-check */
     if (!self) { return (0); }
 
@@ -247,14 +248,14 @@ extern int ds_vector_push_back(vector_t *self, void *item) {
     }
 
     /* insert 'item' at 'self's last-index */
-    ds_vector_insert(self, self->v_cnt, item);
+    dt_vector_insert(self, self->v_cnt, item);
 
     /* success */
     return (1);
 }
 
 
-extern int ds_vector_insert(vector_t *self, size_t index, void *item) {
+extern int dt_vector_insert(vector_t *self, size_t index, void *item) {
     /* null-check */
     if (!self) { return (0); }
 
@@ -281,8 +282,8 @@ extern int ds_vector_insert(vector_t *self, size_t index, void *item) {
     }
 
     /* get pointer to 'self[index]' */
-    void *ptr0 = __ds_vector_offset(self, index),
-         *ptr1 = __ds_vector_offset(self, self->v_cap);
+    void *ptr0 = __dt_vector_offset(self, index),
+         *ptr1 = __dt_vector_offset(self, self->v_cap);
     if (ptr0 >= ptr1) {
         return (0);
     }
@@ -298,13 +299,13 @@ extern int ds_vector_insert(vector_t *self, size_t index, void *item) {
 }
 
 
-extern int ds_vector_assign(vector_t *self, size_t index, void *item) {
+extern int dt_vector_assign(vector_t *self, size_t index, void *item) {
     /* null-check */
     if (!self) { return (0); }
 
     /* get pointer to 'self[index]' */
-    void *ptr0 = __ds_vector_offset(self, index),
-         *ptr1 = __ds_vector_offset(self, self->v_cap);
+    void *ptr0 = __dt_vector_offset(self, index),
+         *ptr1 = __dt_vector_offset(self, self->v_cap);
     if (ptr0 >= ptr1) {
         return (0);
     }
@@ -318,18 +319,18 @@ extern int ds_vector_assign(vector_t *self, size_t index, void *item) {
 
 /* extraction */
 
-extern int ds_vector_pop_front(vector_t *self) { return (ds_vector_erase(self, 0)); }
+extern int dt_vector_pop_front(vector_t *self) { return (dt_vector_erase(self, 0)); }
 
-extern int ds_vector_pop_back(vector_t *self) { return (ds_vector_erase(self, self->v_cnt)); }
+extern int dt_vector_pop_back(vector_t *self) { return (dt_vector_erase(self, self->v_cnt)); }
 
-extern int ds_vector_erase(vector_t *self, size_t index) {
+extern int dt_vector_erase(vector_t *self, size_t index) {
     /* null-check */
     if (!self) { return (0); }
 
     /* get pointers at 'self[index]' and 'self[idnex + 1]' */
-    void *ptr0 = __ds_vector_offset(self, index),
-         *ptr1 = __ds_vector_offset(self, index + 1),
-         *ptr2 = __ds_vector_offset(self, self->v_cap);
+    void *ptr0 = __dt_vector_offset(self, index),
+         *ptr1 = __dt_vector_offset(self, index + 1),
+         *ptr2 = __dt_vector_offset(self, self->v_cap);
 
     /* case : success */
     if (ptr0 < ptr2) {
@@ -355,13 +356,13 @@ extern int ds_vector_erase(vector_t *self, size_t index) {
 }
 
 
-extern int ds_vector_clear(vector_t *self) {
+extern int dt_vector_clear(vector_t *self) {
     /* null-check */
     if (!self) { return (0); }
 
     /* iterate on 'v_dat' */
     for (size_t i = 0; i < self->v_cnt; i++) {
-        ds_vector_erase(self, i);
+        dt_vector_erase(self, i);
     }
 
     /* success */
@@ -370,17 +371,17 @@ extern int ds_vector_clear(vector_t *self) {
 
 /* access */
 
-extern void *ds_vector_get(vector_t *self, size_t index) { return (__ds_vector_offset(self, index)); }
+extern void *dt_vector_get(vector_t *self, size_t index) { return (__dt_vector_offset(self, index)); }
 
-extern void *ds_vector_front(vector_t *self) { return (__ds_vector_offset(self, 0)); }
+extern void *dt_vector_front(vector_t *self) { return (__dt_vector_offset(self, 0)); }
 
-extern void *ds_vector_back(vector_t *self) { return (__ds_vector_offset(self, self->v_cnt)); }
+extern void *dt_vector_back(vector_t *self) { return (__dt_vector_offset(self, self->v_cnt)); }
 
-extern const void *ds_vector_get_const(vector_t *self, size_t index) { return ((const void *) __ds_vector_offset(self, index)); }
+extern const void *dt_vector_get_const(vector_t *self, size_t index) { return ((const void *) __dt_vector_offset(self, index)); }
 
 /* static API */
 
-static void *__ds_vector_offset(vector_t *self, size_t index) {
+static void *__dt_vector_offset(vector_t *self, size_t index) {
     /* null-check */
     if (!self) { return (0); }
 

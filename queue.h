@@ -68,25 +68,25 @@ struct queue_s {
 
 /* ctor */
 
-extern int ds_queue_create(queue_t *, size_t);
+extern int dt_queue_create(queue_t *, size_t);
 
 /* dtor */
 
-extern int ds_queue_delete(queue_t *);
+extern int dt_queue_delete(queue_t *);
 
 /* insertion */
 
-extern int ds_queue_push(queue_t *, void *);
+extern int dt_queue_push(queue_t *, void *);
 
 /* extraction */
 
-extern int ds_queue_pop(queue_t *);
+extern int dt_queue_pop(queue_t *);
 
 /* access */
 
-extern void *ds_queue_head(queue_t *);
+extern void *dt_queue_head(queue_t *);
 
-extern void *ds_queue_tail(queue_t *);
+extern void *dt_queue_tail(queue_t *);
 
 # if defined (__cplusplus)
 
@@ -133,7 +133,7 @@ struct q_node_s {
 
 /* ctor */
 
-extern int ds_queue_create(queue_t *self, size_t q_tsz) {
+extern int dt_queue_create(queue_t *self, size_t q_tsz) {
     /* null-check */
     if (!self) { return (0); }
 
@@ -154,12 +154,12 @@ extern int ds_queue_create(queue_t *self, size_t q_tsz) {
 
 /* dtor */
 
-extern int ds_queue_delete(queue_t *self) {
+extern int dt_queue_delete(queue_t *self) {
     /* null-check */
     if (!self) { return (0); }
 
     /* pop every node from 'self' */
-    while (self->q_cnt) { ds_queue_pop(self); }
+    while (self->q_cnt) { dt_queue_pop(self); }
 
     /* clear 'self' */
     memset(self, 0, sizeof(*self));
@@ -170,7 +170,7 @@ extern int ds_queue_delete(queue_t *self) {
 
 /* insertion */
 
-extern int ds_queue_push(queue_t *self, void *data) {
+extern int dt_queue_push(queue_t *self, void *data) {
     /* null-check */
     if (!self) { return (0); }
 
@@ -211,7 +211,7 @@ extern int ds_queue_push(queue_t *self, void *data) {
 
 /* extraction */
 
-extern int ds_queue_pop(queue_t *self) {
+extern int dt_queue_pop(queue_t *self) {
     /* null-check */
     if (!self) { return (0); }
     
@@ -247,7 +247,7 @@ extern int ds_queue_pop(queue_t *self) {
 
 /* access */
 
-extern void *ds_queue_head(queue_t *self) {
+extern void *dt_queue_head(queue_t *self) {
     /* null-check */
     if (!self) { return (0); }
 
@@ -259,7 +259,7 @@ extern void *ds_queue_head(queue_t *self) {
     return (head->qn_dat);
 }
 
-extern void *ds_queue_tail(queue_t *self) {
+extern void *dt_queue_tail(queue_t *self) {
     /* null-check */
     if (!self) { return (0); }
 

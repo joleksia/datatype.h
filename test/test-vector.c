@@ -9,18 +9,18 @@ int main(void) {
     if (!vector) { return (1); }
 
     /* create integer 'vector' */
-    ds_vector_create(vector, 1, sizeof(int));
+    dt_vector_create(vector, 1, sizeof(int));
 
     /* insert a vew values to 'vector' */
     for (int i = 0; i < 32; i++) {
-        ds_vector_push_back(vector, &i);
+        dt_vector_push_back(vector, &i);
     }
 
     /* print elements of the 'vector' */
     printf("[ ");
     for (size_t i = 0; i < vector->v_cap; i++) {
         if (i < vector->v_cnt) {
-            printf("%d ", *(int *) ds_vector_get(vector, i));
+            printf("%d ", *(int *) dt_vector_get(vector, i));
         }
 
         else {
@@ -30,7 +30,7 @@ int main(void) {
     printf("]\n");
 
     /* release 'vector' */
-    ds_vector_delete(vector), free(vector);
+    dt_vector_delete(vector), free(vector);
 
     return (0);
 }
